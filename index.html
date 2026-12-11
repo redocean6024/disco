@@ -20,16 +20,28 @@ canvas{width:100%;display:block;background:radial-gradient(ellipse at 50% 40%,#1
 .btn i{font-style:normal;font-size:30px;line-height:1}
 #mute,#pause{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(22,29,54,.8);color:var(--fg);font-size:16px;cursor:pointer;z-index:2}
 #pause{right:48px;display:none}#mute{display:none}
-.sk{display:flex;gap:8px;justify-content:center;align-items:center;font-size:12px}.sk b{width:34px;text-align:right}.sk i{width:50px;height:56px;border-radius:12px;border:2px solid transparent;cursor:pointer;flex-shrink:0;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;font-size:18px;font-style:normal;background:rgba(255,255,255,.08)}.sk small{font-size:9.5px;line-height:1.1;opacity:.85}.sk{gap:5px}.sk i.on{border-color:#fff;box-shadow:0 0 8px #fff}
+.sk{display:flex;gap:8px;justify-content:center;align-items:center;font-size:12px}.sk b{width:34px;text-align:right}.sk i{width:44px;height:56px;border-radius:12px;border:2px solid transparent;cursor:pointer;flex-shrink:0;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;font-size:18px;font-style:normal;background:rgba(255,255,255,.08)}.sk small{font-size:9.5px;line-height:1.1;opacity:.85}.sk{gap:5px}.sk i.on{border-color:#fff;box-shadow:0 0 8px #fff}
 .ovl{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;background:rgba(7,11,24,.92);border-radius:12px;text-align:center;padding:12px;overflow-y:auto;z-index:1}.ovl.on{display:flex}.ovl h2{margin:0;font-size:22px}.ovl p{margin:0;font-size:14px;line-height:1.6}
 .row{display:flex;gap:8px}.go.sub{padding:10px 14px;background:#2a355f;font-size:14px}.sl{display:flex;align-items:center;gap:10px;font-size:13px}.sl input{width:150px;accent-color:#60a5fa}
+.ib{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(22,29,54,.8);color:var(--fg);font-size:16px;cursor:pointer}
+.go{background:linear-gradient(135deg,#6366f1,#3b82f6);box-shadow:0 4px 16px rgba(59,130,246,.45);border-radius:12px;letter-spacing:.3px;transition:transform .12s,filter .12s}.go:hover{filter:brightness(1.12)}.go:active{transform:scale(.96)}
+.go.sub{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}
+#score{background:linear-gradient(180deg,#1f2a5c,#141a3a);border:1px solid #3b4a86;box-shadow:0 0 16px rgba(99,102,241,.35);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+canvas#c{border:1px solid #3b4a86;box-shadow:0 0 34px rgba(99,102,241,.28),inset 0 0 40px rgba(0,0,0,.45)}
+.btn{background:radial-gradient(circle at 35% 30%,#2c3870,#141a3a);box-shadow:0 5px 16px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);border-color:#3b4a86}.btn.on{box-shadow:0 0 24px rgba(96,165,250,.85),inset 0 0 0 1px #93c5fd}
+.ovl,#ov{backdrop-filter:blur(4px)}.ovl h2{text-shadow:0 0 14px rgba(129,140,248,.6)}
+.tg{background:linear-gradient(90deg,#a5b4fc,#7dd3fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}.ttl{font-size:27px;font-weight:900;letter-spacing:1px}
+#mbest{color:#fde68a;text-shadow:0 0 12px rgba(253,230,138,.5)}
+.ex li{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 8px}
+.sk i.on{border-color:#a5b4fc;box-shadow:0 0 12px rgba(165,180,252,.75)}
 .hint{font-size:12px;opacity:.6}
 </style></head><body>
 <div id="score">Score +0 · ⏱ 0:00</div><div id="best"></div>
 <div id="wrap"><canvas id="c"></canvas><button id="mute" aria-label="소리">🔊</button><button id="pause" aria-label="일시정지">⏸</button>
-<div id="menu" class="ovl on"><h2 style="font-size:26px">🪐 위성 서바이벌</h2><div id="mbest" style="font-weight:700"></div><canvas id="pv0" width="416" height="260" style="width:208px;height:130px;background:none;border:0"></canvas><div id="mnames" style="font-size:12px;opacity:.8"></div><button class="go" id="go">게임 시작</button><div class="row"><button class="go sub" id="bsk">🎨 스킨 설정</button><button class="go sub" id="bhw">❓ 플레이 방법</button></div></div>
+<div id="menu" class="ovl on"><button id="bst" class="ib" aria-label="설정">⚙</button><h2 class="ttl"><span>🪐</span> <span class="tg">위성 서바이벌</span></h2><div id="mbest" style="font-weight:700"></div><canvas id="pv0" width="416" height="260" style="width:208px;height:130px;background:none;border:0"></canvas><div id="mnames" style="font-size:12px;opacity:.8"></div><button class="go" id="go">게임 시작</button><div class="row"><button class="go sub" id="bsk">🎨 스킨 설정</button><button class="go sub" id="bhw">❓ 플레이 방법</button></div></div>
 <div id="skn" class="ovl"><h2 style="font-size:20px">🎨 스킨 설정</h2><canvas id="pv1" width="400" height="240" style="width:200px;height:120px;background:none;border:0"></canvas><div id="sk3"></div><button class="go" id="sb">← 뒤로</button></div>
-<div id="pz" class="ovl"><h2>⏸ 일시정지</h2><label class="sl">🎵 배경음악<input type="range" id="rb" min="0" max="100"></label><label class="sl">🔔 효과음<input type="range" id="rs" min="0" max="100"></label><button class="go" id="pr">▶ 계속하기</button><div class="row"><button class="go sub" id="prs">다시 시작</button><button class="go sub" id="ph">메인으로</button><button class="go sub" id="pq">❓</button></div></div>
+<div id="pz" class="ovl"><h2>⏸ 일시정지</h2><button class="go" id="pr">▶ 계속하기</button><div class="row"><button class="go sub" id="prs">다시 시작</button><button class="go sub" id="ph">메인으로</button><button class="go sub" id="pq">❓</button><button class="go sub" id="pst">⚙</button></div></div>
+<div id="st" class="ovl"><h2>⚙ 설정</h2><label class="sl">🎵 배경음악<input type="range" id="rb" min="0" max="100"></label><label class="sl">🔔 효과음<input type="range" id="rs" min="0" max="100"></label><div style="font-size:12px;opacity:.8;margin-top:6px">조작 버튼 위치 (눌러서 바꾸기)</div><button class="go sub" id="sw"></button><button class="go" id="sb2">← 뒤로</button></div>
 <div id="ov" style="display:none"></div>
 <div id="how" class="ovl"><div class="sc"><h2>❓ 플레이 방법</h2><p style="font-size:13px">행성 중심으로 공전하며 점점 바깥으로 밀려나는 내 위성을 지켜 오래 살아남으세요. 경계선 밖으로 나가거나 행성·다른 위성·유성에 닿으면 패배! 1분마다 공전 속도가 빨라지고, 시간이 지날수록 중력 세기와 위성 출현 빈도가 올라갑니다.</p><ul class="ex"><li>◎ <b>중력 버튼</b>: 누르고 있는 동안 내 위성을 행성 쪽으로 당깁니다.</li><li>⟳ <b>방향 전환 버튼</b>: 누를 때마다 공전 방향이 반대로 바뀝니다.</li><li>🔵 <b>내 위성</b>: 가만히 두면 바깥으로 밀려남. 중력 버튼을 누르면 행성 쪽으로 당겨지고, 방향 전환 버튼으로 공전 방향이 바뀜.</li><li>🔺 <b>세모</b>: 중력 버튼에만 반응(내 위성보다 1.2배 강하게 당겨짐). 방향 전환은 무시, 가만히 두면 제자리 궤도.</li><li>🟪 <b>네모</b>: 방향 전환에만 반응. 중력 버튼은 무시하고 행성 쪽으로 천천히 끌려감.</li><li>⬢ <b>육각</b>: 어떤 버튼에도 반응 안 함. 행성 쪽으로 천천히 끌려가고, 행성에만 부딪혀 파괴됨(다른 위성은 부숨).</li><li>☄ <b>유성</b>: ⚠ 경고가 뜬 뒤 그 자리에서 대각선으로 날아옴. 위성에 닿으면 둘 다 파괴.</li></ul><p style="font-size:12px">경계선 밖으로 나간 위성은 버튼 영향 없이 날아가 사라집니다.</p></div><button class="go" id="hc">닫기</button></div></div>
 <div id="ctl" style="visibility:hidden">
@@ -52,7 +64,7 @@ function tone(f,d,type,v,f2,when){if(!AC)return;const t=AC.currentTime+(when||0)
 function pad(f,d){const t=AC.currentTime,o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(.05*VB,t+1.2);gn.gain.linearRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(mg);o.start(t);o.stop(t+d)}
 function noise(d,v,fq){if(!AC)return;const n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),gn=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=fq||900;gn.gain.value=(v||.3)*VS;s.connect(f);f.connect(gn);gn.connect(mg);s.start()}
 const CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
-function bar(){if(!AC)return;const c=CH[bi%4];bi++;c.forEach(f=>pad(f/2,4.4));BG=1;for(let k=0;k<8;k++)tone(c[k%3]*(k>3?2:1),.9,'sine',.035,null,k*.5);BG=0}
+function bar(){if(!AC)return;const c=CH[bi%4];bi++;if(SKL==5){disco(c);return}c.forEach(f=>pad(f/2,4.4));BG=1;for(let k=0;k<8;k++)tone(c[k%3]*(k>3?2:1),.9,'sine',.035,null,k*.5);BG=0}
 const SFX={ui(){tone(660,.06,'triangle',.08)},flip(){tone(520,.12,'triangle',.15,820)},grav(){tone(180,.18,'sine',.14,90)},spawn(){tone(900,.1,'sine',.06,1200)},warn(){tone(880,.1,'square',.06);tone(880,.1,'square',.06,null,.16)},boom(){noise(.35,.35,700);tone(140,.3,'sawtooth',.12,40)},lose(){noise(.8,.4,500);tone(300,.9,'sawtooth',.15,50)},start(){tone(440,.15,'triangle',.12);tone(660,.2,'triangle',.12,null,.12)}};
 function fxStep(dt){if(!S)return;
   if(SKL==2&&Math.random()<dt*3.5){const a=Math.random()*6.283;S.fx.push({x:CX+Math.cos(a)*PR*.85,y:CY+Math.sin(a)*PR*.85,vx:Math.cos(a)*(10+Math.random()*10),vy:Math.sin(a)*(10+Math.random()*10)-5,l:1,k:.5,s:3,g:5,a:.35,c:'#e8f6ff',u:1})}
@@ -61,7 +73,7 @@ function boom(x,y,c){for(let i=0;i<16;i++){const a=Math.random()*6.28,v=30+Math.
 const PS=[['#fff','#0ea5e9','#7dd3fc'],['#e5e7eb','#ef4444','#fca5a5'],['#d1fae5','#22c55e','#86efac'],['#fffbe0','#eab308','#fde047'],['#ecfeff','#67e8f9','#a5f3fc']];
 const PL=[['#7ee787','#1f8a3a','#0b3d1e','#4ade80'],['#fff7ae','#fbbf24','#ea580c','#fb923c'],['#f0fbff','#8fd3f4','#2b6fa8','#a5f3fc'],['#6b21a8','#000','#000','#a855f7'],['#fef9c3','#7c3aed','#3b0764','#c026d3']];
 const EM={SKP:['🔵','🚀','🛸','⭐','🫧'],SKL:['🌍','☀️','🧊','🕳️','👁️']};
-const NM={SKP:['기본','우주선','UFO','별','비누방울'],SKL:['기본','태양','얼어붙은 행성','블랙홀','우주적 존재']};
+const NM={SKP:['기본','우주선','UFO','별','비눗방울'],SKL:['기본','태양','얼어붙은 행성','블랙홀','우주적 존재']};
 function drawPlayer(s){const x=s.x,y=s.y,c=PS[SKP],t=performance.now(),pu=1+.25*Math.sin(t/180),h=s.a+S.dir*Math.PI/2;
   g.strokeStyle=c[2];g.lineWidth=1.5;g.beginPath();g.arc(x,y,s.rad+6*pu,0,7);g.stroke();
   g.save();g.translate(x,y);g.lineWidth=1.5;
@@ -73,6 +85,7 @@ function drawPlayer(s){const x=s.x,y=s.y,c=PS[SKP],t=performance.now(),pu=1+.25*
   else if(SKP==2){g.fillStyle='rgba(165,243,252,.9)';g.beginPath();g.arc(0,-2,6,Math.PI,0);g.fill();g.fillStyle='#cbd5e1';g.strokeStyle='#fff';g.beginPath();g.ellipse(0,1.5,13,5,0,0,7);g.fill();g.stroke();
     const ly=[2,3.2,2];for(let i=0;i<3;i++){g.fillStyle=(Math.floor(t/250)+i)%2?'#fde047':'#f87171';g.beginPath();g.arc(-7+i*7,ly[i],1.5,0,7);g.fill()}}
   else if(SKP==3){g.rotate(t/900);g.beginPath();for(let i=0;i<10;i++){const r=i%2?5.5:13,a=-Math.PI/2+i*Math.PI/5;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();const gr=g.createRadialGradient(0,0,1,0,0,13);gr.addColorStop(0,'#fffbe0');gr.addColorStop(1,'#eab308');g.fillStyle=gr;g.strokeStyle='#fff';g.lineWidth=1.5;g.fill();g.stroke()}
+  else if(SKP==5){g.rotate(t/800);drawBall(S.ball)}
   else{const gr=g.createRadialGradient(0,0,3,0,0,12);gr.addColorStop(0,'rgba(255,255,255,.04)');gr.addColorStop(.8,'rgba(103,232,249,.25)');gr.addColorStop(1,'rgba(244,114,182,.45)');g.fillStyle=gr;g.strokeStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(0,0,12,0,7);g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(-4,-4.5,3.2,1.8,-.7,0,7);g.fill();g.strokeStyle='rgba(250,232,255,.6)';g.beginPath();g.arc(0,0,8.5,.4,1.5);g.stroke()}
   g.restore()}
 function drawPlanet(){const tm=performance.now()/1000,P=PL[SKL];g.save();g.translate(CX,CY);
@@ -87,6 +100,9 @@ function drawPlanet(){const tm=performance.now()/1000,P=PL[SKL];g.save();g.trans
     ring(PR+10,8,'rgba(251,146,60,.85)',4,0);ring(PR+4,5,'rgba(192,132,252,.85)',3,0);
     g.fillStyle='#000';g.strokeStyle='rgba(255,210,150,.9)';g.lineWidth=2;g.beginPath();g.arc(0,0,PR-1,0,7);g.fill();g.stroke();g.shadowBlur=0;
     ring(PR+10,8,'rgba(251,146,60,.95)',4,1)}
+  else if(SKL==5){orb('#f5f5f5','#9aa5b8','#3b4256');g.shadowBlur=0;g.save();g.beginPath();g.arc(0,0,PR,0,7);g.clip();g.strokeStyle='rgba(20,25,40,.5)';g.lineWidth=.8;for(let i=-3;i<=3;i++){g.beginPath();g.ellipse(0,0,Math.abs(Math.cos(i*.45+tm*.8))*PR,PR,0,0,7);g.stroke()}for(let j=-4;j<=4;j++){const y=j*PR/4.5;g.beginPath();g.moveTo(-PR,y);g.lineTo(PR,y);g.stroke()}
+    for(let i=0;i<16;i++){const x=Math.cos(i*2.3+tm*.7)*PR*.8,y=Math.sin(i*1.7+tm*.5)*PR*.8;g.fillStyle='hsla('+((i*47+tm*150)%360)+',90%,70%,'+(.4+.6*Math.abs(Math.sin(tm*4+i)))+')';g.fillRect(x-2,y-2,4,4)}g.restore();
+    g.lineWidth=1.8;for(let i=0;i<8;i++){const a=i*Math.PI/4+tm*.5;g.strokeStyle='hsla('+((i*45+tm*80)%360)+',90%,70%,.6)';g.beginPath();g.moveTo(Math.cos(a)*(PR+2),Math.sin(a)*(PR+2));g.lineTo(Math.cos(a)*(PR+8),Math.sin(a)*(PR+8));g.stroke()}}
   else{g.fillStyle='#4c1d95';for(let i=0;i<8;i++){const a=i*Math.PI/4+tm*.4;g.beginPath();g.arc(Math.cos(a)*PR,Math.sin(a)*PR,4+1.5*Math.sin(tm*2+i),0,7);g.fill()}
     orb('#7c3a9e','#4c1d95','#2e1065');g.shadowBlur=0;
     const dx=S.p.x-CX,dy=S.p.y-CY,m=Math.hypot(dx,dy)||1,ox=dx/m*7,oy=dy/m*4;
@@ -96,7 +112,7 @@ function drawPlanet(){const tm=performance.now()/1000,P=PL[SKL];g.save();g.trans
       g.fillStyle='#000';g.beginPath();g.ellipse(ox,oy,3,8,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(ox-3,oy-4,1.8,0,7);g.fill();g.restore();
       g.strokeStyle='#2e1065';g.lineWidth=1.8;g.beginPath();g.ellipse(0,0,18,12,0,0,7);g.stroke()}}
   g.restore()}
-let SKP=0,SKL=0;try{SKP=(+localStorage.getItem('sat_skp')||0)%5;SKL=(+localStorage.getItem('sat_skl')||0)%5}catch(e){}
+let SKP=0,SKL=0;try{SKP=(+localStorage.getItem('sat_skp')||0)%6;SKL=(+localStorage.getItem('sat_skl')||0)%6}catch(e){}
 function renderSkins(el){if(!el)return;el.innerHTML='';
   [['위성',PS,'SKP'],['행성',PL,'SKL']].forEach(([n,arr,key])=>{const row=document.createElement('div');row.className='sk';const lb=document.createElement('b');lb.textContent=n;row.appendChild(lb);
     arr.forEach((c,i)=>{const d=document.createElement('i');const k=key=='SKP'?'p':'l',lk=!UP.u[k][i];d.innerHTML=(lk?'🔒':EM[key][i])+'<small>'+NM[key][i]+'</small>';if(lk)d.style.opacity=.5;if((key=='SKP'?SKP:SKL)==i)d.className='on';
@@ -113,12 +129,13 @@ function trail(){const p=S.p,h=p.a+S.dir*Math.PI/2,hx=Math.cos(h),hy=Math.sin(h)
   else if(SKP==1){for(let i=0;i<2;i++)S.fx.push({x:p.x-hx*12,y:p.y-hy*12,vx:-hx*40+(R1()-.5)*30,vy:-hy*40+(R1()-.5)*30,l:.7,k:2.2,s:1.5+R1()*2,c:['#fde047','#fb923c','#ef4444'][Math.floor(R1()*3)],u:1})}
   else if(SKP==2){if(S.tc%2==0)S.fx.push({x:p.x+(R1()-.5)*16,y:p.y+4,vx:(R1()-.5)*10,vy:6+R1()*14,l:.8,k:1.6,s:1+R1()*1.4,c:['#fde047','#67e8f9','#f9a8d4','#86efac'][Math.floor(R1()*4)],u:1})}
   else if(SKP==3){S.fx.push({x:p.x,y:p.y,vx:0,vy:0,l:.4,k:1.8,s:2,c:'#fde047',u:1});if(S.tc%5==0)S.fx.push({x:p.x+(R1()-.5)*10,y:p.y+(R1()-.5)*10,vx:(R1()-.5)*16,vy:(R1()-.5)*16,l:1,k:1.3,s:3+R1()*2.5,c:R1()<.5?'#fff':'#fde68a',t:'s',u:1})}
+  else if(SKP==5)S.fx.push({x:p.x,y:p.y,vx:0,vy:0,l:.35,k:1.8,s:3,c:'#e5e7eb',u:1});
   else if(S.tc%9==0)S.fx.push({x:p.x+(R1()-.5)*10,y:p.y+(R1()-.5)*10,vx:(R1()-.5)*14,vy:-8-R1()*10,l:1,k:.9,s:1.8+R1()*2.4,c:'rgba(165,243,252,.95)',t:'b',u:1})}
 function drawFx(u){for(const q of S.fx){if(!q.u!=!u)continue;g.globalAlpha=Math.max(0,Math.min(1,q.l))*(q.a||1);
   if(q.t=='b'){g.strokeStyle=q.c;g.lineWidth=1;g.beginPath();g.arc(q.x,q.y,q.s,0,7);g.stroke();g.fillStyle='rgba(255,255,255,.7)';g.fillRect(q.x-q.s*.5,q.y-q.s*.55,1,1)}
   else if(q.t=='s'){g.fillStyle=q.c;g.beginPath();for(let i=0;i<8;i++){const r=i%2?q.s*.35:q.s,a=i*Math.PI/4;i?g.lineTo(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r):g.moveTo(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r)}g.closePath();g.fill()}
   else{g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,q.s,0,7);g.fill()}}g.globalAlpha=1}
-const CZ={t:['세모 위성과 충돌','세모 위성은 중력 작용에 반응하는 위성입니다. 방향 전환을 통해 피해보세요.'],s:['네모 위성과 충돌','네모 위성은 방향 전환에 반응하는 위성입니다. 중력 작용과 방향 전환을 사용해 반대편으로 보내세요.'],h:['육각 위성과 충돌','육각 위성은 어떤 버튼 조작에도 반응을 하지 않는 위성입니다. 다른 위성과 충돌해도 남아 있으니 유심히 보고 피해보세요.'],planet:['행성과 충돌','중력을 오래 유지하면 행성 쪽으로 빨려 들어갑니다. 거리를 보며 중력을 적절히 끊어 주세요.'],u:['UFO와 충돌','UFO는 유성처럼 불시에 날아옵니다. 경고 표시가 나오면 방향을 확인하고 피하세요.'],m:['유성과 충돌','유성은 불시로 등장합니다. 등장하기 전, 경고 표시가 나오니 주의하세요.'],out:['경계선 이탈','플레이어 위성은 천천히 밖으로 밀려납니다. 이탈하지 않도록 중력을 작동하세요.']};
+const CZ={t:['세모 위성과 충돌','세모 위성은 중력 작용에 반응하는 위성입니다. 방향 전환을 통해 피해보세요.'],s:['네모 위성과 충돌','네모 위성은 방향 전환에 반응하는 위성입니다. 중력 작용과 방향 전환을 사용해 반대편으로 보내세요.'],h:['육각 위성과 충돌','육각 위성은 어떤 버튼 조작에도 반응을 하지 않는 위성입니다. 다른 위성과 충돌해도 남아 있으니 유심히 보고 피해보세요.'],planet:['행성과 충돌','중력을 오래 유지하면 행성 쪽으로 빨려 들어갑니다. 거리를 보며 중력을 적절히 끊어 주세요.'],u:['UFO와 충돌','UFO와 충돌했습니다! 이제 이 UFO는 당신 것 입니다!'],m:['유성과 충돌','유성은 불시로 등장합니다. 등장하기 전, 경고 표시가 나오니 주의하세요.'],out:['경계선 이탈','플레이어 위성은 천천히 밖으로 밀려납니다. 이탈하지 않도록 중력을 작동하세요.']};
 function crash(c){const pl=x=>'<circle cx="'+x+'" cy="35" r="9" fill="'+PS[SKP][1]+'" stroke="#fff" stroke-width="2"/>';
   const bst=x=>'<polygon points="'+Array.from({length:12},(_,i)=>{const r=i%2?6:13,a=i*Math.PI/6;return(x+Math.cos(a)*r).toFixed(1)+','+(35+Math.sin(a)*r).toFixed(1)}).join(' ')+'" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>';
   let o='';
@@ -136,26 +153,35 @@ function menuUpd(){$('mbest').textContent='🏆 최고 기록 +'+best;$('mnames'
 function home(){$('ov').style.display='none';paused=false;running=false;init();$('score').textContent='Score +0 · ⏱ 0:00';ui(0);menuUpd();showOv('menu')}
 function pause(on){if(!running||S.over)return;paused=on;if(on){S.grav=false;$('bg').classList.remove('on');showOv('pz')}else showOv(null)}
 function pvRender(c,sc){const x=c.getContext('2d'),og=g,a=performance.now()/1100,sp={type:'p',rad:9,a,x:CX+Math.cos(a)*62,y:CY+Math.sin(a)*62},sd=S.dir,so=S.p;
-  g=x;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.scale(sc,sc);x.translate(-CX,-CY);S.dir=1;S.p=sp;
+  g=x;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.scale(sc,sc);x.translate(-CX,-CY);S.dir=1;S.p=sp;const sb=S.ball;S.ball=1+Math.floor(performance.now()/1400)%15;
   x.strokeStyle='rgba(130,160,255,.25)';x.lineWidth=1;x.beginPath();x.arc(CX,CY,62,0,7);x.stroke();
   drawPlanet();x.shadowBlur=16;x.shadowColor=PS[SKP][2];drawPlayer(sp);x.shadowBlur=0;
-  S.dir=sd;S.p=so;g=og}
-let UP={u:{p:[1,0,0,0,0],l:[1,0,0,0,0]},k:0,n:0},CDT='';try{const j=JSON.parse(localStorage.getItem('sat_up')||'null');if(j&&j.u)UP=j}catch(e){}
+  S.dir=sd;S.p=so;S.ball=sb;g=og}
+let UP={u:{p:[1,0,0,0,0,0],l:[1,0,0,0,0,0]},k:0,n:0,c:{}},CDT='';try{const j=JSON.parse(localStorage.getItem('sat_up')||'null');if(j&&j.u)UP=j}catch(e){}
+UP.c=UP.c||{};while(UP.u.p.length<6)UP.u.p.push(0);while(UP.u.l.length<6)UP.u.l.push(0);
 if(best>=1500)UP.u.p[4]=1;if(best>=2000)UP.u.l[3]=1;if(!UP.u.p[SKP])SKP=0;if(!UP.u.l[SKL])SKL=0;
-const UC={p:[0,'경계선 이탈로 패배','UFO와 충돌해서 패배','다른 위성 30회 파괴','최고 기록 1500점 돌파'],l:[0,'행성에 부딪혀 패배','누적 플레이 20회','최고 기록 2000점 돌파','방향 전환 없이 1000점 돌파']};
+const UC={p:[0,'경계선 이탈로 패배','UFO와 충돌해서 패배','다른 위성 30회 파괴','최고 기록 1500점 돌파','UFO를 제외한 6가지 패배 종류를 한 번씩 경험'],l:[0,'행성에 부딪혀 패배','누적 플레이 20회','최고 기록 2000점 돌파','방향 전환 없이 1000점 돌파','배경음악을 끄고 1500점 달성']};
 function saveUP(){try{localStorage.setItem('sat_up',JSON.stringify(UP))}catch(e){}}
-function condTxt(k,i){let t=UC[k][i];if(k=='p'&&i==3)t+=' ('+Math.min(UP.k,30)+'/30)';if(k=='l'&&i==2)t+=' ('+Math.min(UP.n,20)+'/20)';return t}
+function condTxt(k,i){let t=UC[k][i];if(k=='p'&&i==3)t+=' ('+Math.min(UP.k,30)+'/30)';if(k=='l'&&i==2)t+=' ('+Math.min(UP.n,20)+'/20)';if(k=='p'&&i==5)t+=' ('+['t','s','h','m','planet','out'].filter(x=>UP.c[x]).length+'/6)';return t}
 function unlock(k,i){if(UP.u[k][i])return;UP.u[k][i]=1;S.nu.push((k=='p'?'위성 · ':'행성 · ')+NM[k=='p'?'SKP':'SKL'][i]);saveUP()}
 function kc(s){if(s.dead&&'tsh'.includes(s.type)){UP.k++;if(UP.k>=30)unlock('p',3)}}
-function afterLose(cause){UP.n++;if(cause=='out')unlock('p',1);if(cause=='u')unlock('p',2);if(cause=='planet')unlock('l',1);if(UP.k>=30)unlock('p',3);if(best>=1500)unlock('p',4);if(UP.n>=20)unlock('l',2);if(best>=2000)unlock('l',3);saveUP()}
+function afterLose(cause){UP.n++;UP.c[CZ[cause]?cause:'out']=1;if(['t','s','h','m','planet','out'].every(x=>UP.c[x]))unlock('p',5);if(cause=='out')unlock('p',1);if(cause=='u')unlock('p',2);if(cause=='planet')unlock('l',1);if(UP.k>=30)unlock('p',3);if(best>=1500)unlock('p',4);if(UP.n>=20)unlock('l',2);if(best>=2000)unlock('l',3);saveUP()}
 function ui(on){$('mute').style.display=$('pause').style.display=on?'block':'none';$('ctl').style.visibility=document.querySelector('.hint').style.visibility=on?'visible':'hidden'}
 function drawUFO(s){const sp=Math.hypot(s.vx,s.vy),ux=s.vx/sp,uy=s.vy/sp,t=performance.now();
   const tg=g.createLinearGradient(s.x,s.y,s.x-ux*30,s.y-uy*30);tg.addColorStop(0,'rgba(134,239,172,.6)');tg.addColorStop(1,'rgba(134,239,172,0)');g.strokeStyle=tg;g.lineWidth=6;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-ux*30,s.y-uy*30);g.stroke();
   g.save();g.translate(s.x,s.y);g.fillStyle='rgba(134,239,172,.9)';g.beginPath();g.arc(0,-2,6.5,Math.PI,0);g.fill();g.fillStyle='#9ca3af';g.strokeStyle='#e5e7eb';g.lineWidth=1.2;g.beginPath();g.ellipse(0,1.5,14,5.2,0,0,7);g.fill();g.stroke();g.shadowBlur=0;
   for(let i=0;i<3;i++){g.fillStyle=(Math.floor(t/200)+i)%2?'#fde047':'#ef4444';g.beginPath();g.arc(-7+i*7,[2,3.4,2][i],1.5,0,7);g.fill()}g.restore()}
+PS.push(['#ffffff','#1d4ed8','#e5e7eb']);PL.push(['#f5f5f5','#9aa5b8','#3b4256','#f0abfc']);EM.SKP.push('🎱');EM.SKL.push('🪩');NM.SKP.push('당구공');NM.SKL.push('디스코');
+let SW=false;try{SW=localStorage.getItem('sat_sw')=='1'}catch(e){}
+function applySw(){$('ctl').style.flexDirection=SW?'row-reverse':'row';$('sw').textContent=SW?'왼쪽 ⟳ 방향 · 오른쪽 ◎ 중력':'왼쪽 ◎ 중력 · 오른쪽 ⟳ 방향'}
+function disco(c){BG=1;for(let k=0;k<8;k++){const w=k*.5;tone(120,.18,'sine',.2,45,w);tone(c[0]/2*(k%2?1.5:1),.22,'sawtooth',.06,null,w+.25);if(k%2)tone(c[(k>>1)%3]*2,.12,'square',.03,null,w+.25);tone(7000,.03,'square',.015,null,w+.25)}BG=0}
+function drawBall(n){const cols=['#facc15','#2563eb','#dc2626','#7c3aed','#f97316','#16a34a','#7f1d1d','#111827'],c=cols[(n-1)%8],r=11;
+  g.save();g.beginPath();g.arc(0,0,r,0,7);g.clip();g.fillStyle=n>8?'#f8fafc':c;g.fillRect(-r,-r,2*r,2*r);if(n>8){g.fillStyle=c;g.fillRect(-r,-5,2*r,10)}g.restore();
+  g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.arc(0,0,r,0,7);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(0,0,5.2,0,7);g.fill();
+  g.fillStyle='#111';g.font='bold 7.5px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),0,.5)}
 function fmt(t){t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function mk(type,r,a){return{type,r,a,x:CX+Math.cos(a)*r,y:CY+Math.sin(a)*r,in:true,vx:0,vy:0,rad:type=='p'?9:8,dead:false,age:0,d:1}}
-function init(){const p=mk('p',70,-Math.PI/2);S={nu:[],mn:5,fx:[],warn:[],t:0,over:false,dir:1,grav:false,items:[p],p,next:3.5}}
+function init(){const p=mk('p',70,-Math.PI/2);S={ball:1+Math.floor(Math.random()*15),nu:[],mn:5,fx:[],warn:[],t:0,over:false,dir:1,grav:false,items:[p],p,next:3.5}}
 function spawn(mt){
   const k=Math.random();
   if(mt){ // 유성
@@ -217,7 +243,7 @@ function step(dt){
   }
   if(S.p.dead){lose(S.cause);return}
   trail();
-  if(!S.flipped&&S.t>=100)unlock('l',4);
+  if(!S.flipped&&S.t>=100)unlock('l',4);if(S.t>=150&&(VB==0||muted))unlock('l',5);
   S.items=it.filter(s=>!s.dead);
   $('score').textContent='Score +'+Math.floor(S.t*10)+' · ⏱ '+fmt(S.t);
 }
@@ -267,6 +293,8 @@ $('rb').oninput=e=>{VB=e.target.value/100;try{localStorage.setItem('sat_vb',VB)}
 $('rs').oninput=e=>{VS=e.target.value/100;try{localStorage.setItem('sat_vs',VS)}catch(_){}SFX.ui()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,.sk i')){audio();SFX.ui()}});
+$('bst').onclick=()=>showOv('st');$('pst').onclick=()=>showOv('st');$('sb2').onclick=()=>showOv(running&&paused?'pz':'menu');
+$('sw').onclick=()=>{SW=!SW;try{localStorage.setItem('sat_sw',SW?1:0)}catch(_){}applySw()};applySw();
 menuUpd();
 $('mute').onclick=()=>{audio();muted=!muted;if(mg)mg.gain.value=muted?0:1;$('mute').textContent=muted?'🔇':'🔊'};
 init();requestAnimationFrame(loop);
